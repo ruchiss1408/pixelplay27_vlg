@@ -33,3 +33,41 @@ VLG Pixel Play'27 hackathon — satellite image restoration
 
 ## Current best result
 U-Net with L1+SSIM loss — **0.77002** on the public leaderboard
+
+## Experiment 4: Pretrained ResNet18 encoder
+
+Same U-Net decoder and L1+SSIM loss as Experiment 3, but replaced the hand-built encoder
+with a pretrained ResNet18 backbone (ImageNet weights) via torchvision. The idea: instead
+of learning what edges/textures look like from scratch using only our 3600 training tiles,
+start from a network that already knows this from millions of real-world photos, and
+fine-tune it for restoration.
+
+Required a new `FlexUp` decoder block instead of the original `Up` class, since ResNet18's
+channel counts (64 → 64 → 128 → 256) don't follow the simple doubling pattern the
+hand-built encoder used — the original `Up` class crashed with a channel-mismatch error
+when concatenating skip connections.
+
+- Validation score: **0.8842**
+- Leaderboard score: **0.78949** (new best, up from 0.77002)
+
+Notebook: [experiment4_resnet_encoder.ipynb](./experiment4_resnet_encoder.ipynb)
+
+## Experiment 5: ResNet18 encoder + data augmentation
+
+Same architecture and loss as Experiment 4, but added random horizontal/vertical flip
+augmentation to the training batches. The idea: validation score (0.8842) was noticeably
+higher than the leaderboard score (0.78949), suggesting some overfitting to the exact
+3600 training tiles — augmentation increases effective data variety without needing new
+images.
+
+- Validation score: **0.8878**
+- Leaderboard score: **0.79177** (new best, up from 0.78949)
+
+Note: this run trained for 40 epochs total (the training cell was re-run once), not a
+clean 20-epoch comparison against Experiment 4 — so some of the gain may be from extra
+training time rather than augmentation alone. Flagging this honestly rather than
+overclaiming the effect of augmentation by itself.
+
+Notebook: [experiment5_resnet_augmentation.ipynb](./experiment5_resnet_augmentation.ipynb)
+
+**Current best result: 0.79177**
