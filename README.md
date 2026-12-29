@@ -71,3 +71,19 @@ overclaiming the effect of augmentation by itself.
 Notebook: [experiment5_resnet_augmentation.ipynb](./experiment5_resnet_augmentation.ipynb)
 
 **Current best result: 0.79177**
+
+## Experiment 6: Deeper pretrained encoder (ResNet34) — a negative result
+
+Same recipe as Experiment 5 (augmentation, L1+SSIM loss), but swapped ResNet18 for the
+deeper ResNet34 backbone, trained cleanly for 25 epochs (no accidental extra training
+this time). Hypothesis: more capacity in the encoder should capture more detail.
+
+- Validation score: **0.8860** — slightly *lower* than Experiment 5's 0.8878
+
+Result: bigger didn't help. With only 3600 training tiles, ResNet34's extra depth likely
+doesn't have enough data to make good use of its larger capacity, and may be marginally
+overfitting compared to ResNet18. This was a useful negative result — not every "more
+powerful" change actually improves performance, and testing that assumption mattered more
+than assuming it. Not submitted to the leaderboard since it didn't beat the existing best.
+
+Notebook: [experiment6_resnet34_backbone.ipynb](./experiment6_resnet34_backbone.ipynb)
