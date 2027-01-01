@@ -51,6 +51,11 @@ when concatenating skip connections.
 - Leaderboard score: **0.78949** (new best, up from 0.77002)
 
 Notebook: [experiment4_resnet_encoder.ipynb](./experiment4_resnet_encoder.ipynb)
+**Note:** Since all experiments were built on one shared/reused Kaggle notebook, 
+each notebook file here is a snapshot of that notebook at the time it was 
+downloaded, and may include cells for other experiments too. The relevant 
+section for each experiment is clearly labeled within the notebook 
+(look for the markdown/comment headers, e.g. "Experiment 4: ResNet18 encoder").
 
 ## Experiment 5: ResNet18 encoder + data augmentation
 
