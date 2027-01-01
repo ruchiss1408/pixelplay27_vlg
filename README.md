@@ -87,3 +87,23 @@ powerful" change actually improves performance, and testing that assumption matt
 than assuming it. Not submitted to the leaderboard since it didn't beat the existing best.
 
 Notebook: [experiment6_resnet34_backbone.ipynb](./experiment6_resnet34_backbone.ipynb)
+
+## Further attempts (Experiments 7–9)
+
+Several additional techniques were tried after Experiment 5 in search of a further
+improvement:
+
+- **Experiment 7** — learning-rate decay (cosine schedule) + test-time augmentation (TTA).
+  Validation score: 0.8761
+- **Experiment 8** — ensembling the ResNet18 and ResNet34 models' predictions together
+- **Experiment 9** — AdamW optimizer + StepLR schedule + dropout in the decoder (to fight
+  overfitting directly). Validation score: 0.8747
+
+None beat Experiment 5's 0.8878 validation / 0.79177 leaderboard score, so none were
+submitted. This suggests Experiment 5's combination (pretrained ResNet18 + L1/SSIM loss +
+simple flip augmentation) is a genuine sweet spot for this amount of training data — added
+complexity didn't pay off without more data to justify it.
+
+## Final result
+
+**Experiment 5 is the final submission: 0.79177 on the public leaderboard.**
