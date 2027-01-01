@@ -11,7 +11,7 @@ VLG Pixel Play'27 hackathon — satellite image restoration
 ### Experiment 2: U-Net from scratch
 - Encoder-decoder with skip connections, BatchNorm, MSE loss
 - 482,067 parameters
-- Validation score: 0.8613
+- Validation score: 0.8589
 - Leaderboard score: 0.75227
 - Why it works better: skip connections preserve fine spatial detail 
   (edges, textures) that the baseline's aggressive pooling destroys.
