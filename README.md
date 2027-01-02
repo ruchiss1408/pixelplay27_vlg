@@ -112,4 +112,4 @@ complexity didn't pay off without more data to justify it.
 
 ## Final result
 
-**Current best result: 0.79761** (Experiment 5: U-Net + ResNet18 encoder + L1/SSIM loss + flip augmentation)
+**Current best result: 0.80146** (Experiment 5: U-Net + ResNet18 encoder + L1/SSIM loss + flip augmentation + 4-way test-time augmentation at inference)
