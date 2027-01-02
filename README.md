@@ -75,7 +75,8 @@ overclaiming the effect of augmentation by itself.
 
 Notebook: [experiment5_resnet_augmentation.ipynb](./experiment5_resnet_augmentation.ipynb)
 
-**Current best result: 0.79177**
+**Current best result: 0.79177(attempt 1)**
+**Current best result: 0.79761 (attempt 2)** (Experiment 5: U-Net + ResNet18 encoder + L1/SSIM loss + flip augmentation)
 
 ## Experiment 6: Deeper pretrained encoder (ResNet34) — a negative result
 
@@ -111,4 +112,4 @@ complexity didn't pay off without more data to justify it.
 
 ## Final result
 
-**Experiment 5 is the final submission: 0.79177 on the public leaderboard.**
+**Current best result: 0.79761** (Experiment 5: U-Net + ResNet18 encoder + L1/SSIM loss + flip augmentation)
